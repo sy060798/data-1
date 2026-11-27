@@ -11,19 +11,15 @@
 :root{
   --green:#173c32;
   --green2:#245b49;
-  --green3:#e8f2ed;
-  --bg:#f4f7f5;
+  --light:#f3f7f4;
   --white:#ffffff;
-  --text:#1d2924;
-  --muted:#84918a;
-  --border:#e8eeea;
-  --red:#dc625f;
-  --red-bg:#fff0ef;
-  --blue:#5686c8;
-  --blue-bg:#edf3fc;
-  --orange:#e9a44c;
-  --shadow:0 5px 22px rgba(28,55,43,.06);
-  --radius:18px;
+  --text:#20332b;
+  --muted:#84938b;
+  --border:#e5ece7;
+  --red:#df5757;
+  --blue:#477fba;
+  --orange:#e9a23b;
+  --shadow:0 5px 20px rgba(20,50,35,.07);
 }
 
 *{
@@ -33,8 +29,8 @@
 }
 
 body{
-  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  background:var(--bg);
+  font-family:Arial, sans-serif;
+  background:var(--light);
   color:var(--text);
   min-height:100vh;
 }
@@ -45,288 +41,228 @@ button,input,select,textarea{
 
 button{
   cursor:pointer;
+  border:0;
 }
 
 .app{
+  max-width:1100px;
+  margin:auto;
   min-height:100vh;
   padding-bottom:90px;
 }
 
-.topbar{
+.header{
   background:var(--green);
   color:white;
-  padding:22px 5%;
+  padding:22px 20px 28px;
+  border-radius:0 0 25px 25px;
+}
+
+.header-top{
   display:flex;
-  justify-content:space-between;
   align-items:center;
+  justify-content:space-between;
+  gap:12px;
 }
 
 .brand{
-  display:flex;
-  align-items:center;
-  gap:11px;
-}
-
-.brand-icon{
-  width:43px;
-  height:43px;
-  background:rgba(255,255,255,.13);
-  border-radius:14px;
-  display:grid;
-  place-items:center;
-  font-size:22px;
-}
-
-.brand h1{
-  font-size:19px;
+  font-size:21px;
   font-weight:800;
-  letter-spacing:-.5px;
 }
 
-.brand p{
-  color:#c6d8cf;
-  font-size:11px;
-  margin-top:3px;
-}
-
-.top-date{
+.header-subtitle{
   font-size:12px;
-  color:#d4e2db;
-  text-align:right;
+  opacity:.75;
+  margin-top:5px;
 }
 
-.container{
-  max-width:1150px;
-  margin:auto;
-  padding:25px 22px;
+.header-date{
+  font-size:12px;
+  opacity:.8;
+}
+
+.content{
+  padding:18px;
 }
 
 .page{
   display:none;
-  animation:fade .25s ease;
 }
 
 .page.active{
   display:block;
 }
 
-@keyframes fade{
-  from{opacity:0;transform:translateY(5px)}
-  to{opacity:1;transform:translateY(0)}
-}
-
-.section-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  margin-bottom:20px;
-}
-
-.section-head h2{
-  font-size:22px;
+.section-title{
+  font-size:18px;
   font-weight:800;
-  letter-spacing:-.6px;
+  margin:8px 0 15px;
 }
 
-.section-head p{
+.section-subtitle{
   color:var(--muted);
   font-size:12px;
-  margin-top:5px;
-}
-
-.month-select{
-  border:1px solid var(--border);
-  background:white;
-  padding:10px 13px;
-  border-radius:11px;
-  color:var(--text);
-  outline:none;
-  font-size:12px;
-}
-
-.card{
-  background:var(--white);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  box-shadow:var(--shadow);
+  margin-top:-9px;
+  margin-bottom:15px;
 }
 
 .balance-card{
-  background:linear-gradient(120deg,#173c32,#28634e);
+  background:linear-gradient(135deg,var(--green),var(--green2));
   color:white;
-  padding:25px;
-  border-radius:22px;
-  position:relative;
-  overflow:hidden;
-  margin-bottom:18px;
-}
-
-.balance-card:after{
-  content:"";
-  position:absolute;
-  width:220px;
-  height:220px;
-  border:35px solid rgba(255,255,255,.06);
-  border-radius:50%;
-  right:-60px;
-  top:-100px;
+  padding:23px;
+  border-radius:20px;
+  margin-top:-2px;
+  box-shadow:var(--shadow);
 }
 
 .balance-label{
-  color:#d2e3da;
   font-size:13px;
+  opacity:.8;
 }
 
-.balance-value{
-  font-size:32px;
-  font-weight:850;
-  letter-spacing:-1px;
-  margin:12px 0 18px;
-  position:relative;
-  z-index:1;
+.balance-amount{
+  font-size:30px;
+  font-weight:800;
+  margin:10px 0;
   word-break:break-word;
 }
 
-.balance-bottom{
-  display:flex;
-  gap:25px;
-  flex-wrap:wrap;
-  position:relative;
-  z-index:1;
+.balance-month{
+  font-size:12px;
+  opacity:.75;
 }
 
-.balance-bottom span{
-  display:block;
-  color:#d2e3da;
-  font-size:11px;
-  margin-bottom:5px;
-}
-
-.balance-bottom strong{
-  font-size:14px;
-}
-
-.stats-grid{
+.summary-grid{
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:15px;
-  margin-bottom:22px;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin:15px 0;
 }
 
-.stat-card{
-  padding:19px;
-  display:flex;
-  align-items:center;
-  gap:13px;
+.summary-card{
+  background:white;
+  padding:17px;
+  border-radius:17px;
+  box-shadow:var(--shadow);
   min-width:0;
 }
 
-.stat-icon{
-  width:43px;
-  height:43px;
-  border-radius:14px;
-  display:grid;
-  place-items:center;
-  font-size:20px;
-  flex-shrink:0;
+.summary-icon{
+  font-size:22px;
+  margin-bottom:10px;
 }
 
-.income-icon{
-  background:var(--green3);
-}
-
-.expense-icon{
-  background:var(--red-bg);
-}
-
-.stat-info{
-  min-width:0;
-}
-
-.stat-info p{
-  font-size:11px;
+.summary-label{
+  font-size:12px;
   color:var(--muted);
-  margin-bottom:6px;
 }
 
-.stat-info strong{
-  font-size:17px;
-  display:block;
+.summary-value{
+  font-size:19px;
+  font-weight:800;
+  margin-top:7px;
   overflow-wrap:anywhere;
+}
+
+.income-value{
+  color:#24966b;
+}
+
+.expense-value{
+  color:var(--red);
 }
 
 .quick-actions{
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-columns:1fr 1fr;
   gap:12px;
-  margin-bottom:25px;
+  margin:18px 0;
 }
 
-.quick-btn{
-  border:0;
-  border-radius:14px;
-  padding:15px;
-  color:white;
-  background:var(--green);
-  font-size:13px;
+.action-button{
+  padding:16px;
+  border-radius:15px;
+  background:white;
+  box-shadow:var(--shadow);
+  text-align:left;
+  color:var(--text);
   font-weight:700;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
 }
 
-.quick-btn.expense{
-  background:#c85e58;
+.action-button span{
+  display:block;
+  font-size:23px;
+  margin-bottom:8px;
 }
 
-.quick-btn:hover{
-  opacity:.9;
+.action-button small{
+  display:block;
+  color:var(--muted);
+  font-weight:400;
+  margin-top:4px;
 }
 
-.content-grid{
-  display:grid;
-  grid-template-columns:1.3fr .7fr;
-  gap:18px;
+.primary-button{
+  background:var(--green);
+  color:white;
+  border-radius:12px;
+  padding:13px 18px;
+  font-weight:700;
 }
 
-.panel{
-  padding:20px;
+.secondary-button{
+  background:#edf3ef;
+  color:var(--green);
+  border-radius:12px;
+  padding:12px 16px;
+  font-weight:700;
 }
 
-.panel-title{
+.danger-button{
+  background:#fff0f0;
+  color:var(--red);
+  border-radius:12px;
+  padding:11px 15px;
+  font-weight:700;
+}
+
+.full-button{
+  width:100%;
+}
+
+.card{
+  background:white;
+  border-radius:17px;
+  padding:17px;
+  box-shadow:var(--shadow);
+  margin-bottom:15px;
+}
+
+.card-title{
+  font-weight:800;
+  margin-bottom:13px;
+}
+
+.card-header{
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:10px;
-  margin-bottom:18px;
-}
-
-.panel-title h3{
-  font-size:15px;
-  font-weight:800;
-}
-
-.panel-title button{
-  border:0;
-  background:none;
-  color:var(--green2);
-  font-size:12px;
-  font-weight:700;
+  margin-bottom:13px;
 }
 
 .transaction-list{
   display:flex;
   flex-direction:column;
+  gap:10px;
 }
 
 .transaction-item{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:10px;
-  padding:13px 0;
+  gap:12px;
+  padding:12px 0;
   border-bottom:1px solid var(--border);
 }
 
@@ -334,567 +270,350 @@ button{
   border-bottom:0;
 }
 
-.tx-left{
-  display:flex;
-  align-items:center;
-  gap:11px;
+.transaction-info{
   min-width:0;
 }
 
-.tx-icon{
-  width:39px;
-  height:39px;
-  border-radius:12px;
-  display:grid;
-  place-items:center;
-  flex-shrink:0;
-  background:var(--green3);
+.transaction-name{
+  font-size:14px;
+  font-weight:700;
+  overflow-wrap:anywhere;
 }
 
-.tx-icon.expense{
-  background:var(--red-bg);
-}
-
-.tx-description{
-  min-width:0;
-}
-
-.tx-description strong{
-  display:block;
-  font-size:12px;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
-
-.tx-description span{
-  display:block;
+.transaction-detail{
   color:var(--muted);
-  font-size:10px;
+  font-size:11px;
   margin-top:5px;
 }
 
-.tx-amount{
-  font-size:12px;
+.transaction-amount{
   font-weight:800;
+  font-size:14px;
   white-space:nowrap;
-  text-align:right;
-}
-
-.tx-amount.income{
-  color:var(--green2);
-}
-
-.tx-amount.expense{
-  color:var(--red);
 }
 
 .empty-state{
   text-align:center;
   color:var(--muted);
-  padding:35px 12px;
-  font-size:12px;
-}
-
-.empty-state div{
-  font-size:30px;
-  margin-bottom:10px;
+  padding:28px 10px;
+  font-size:13px;
 }
 
 .chart-placeholder{
-  min-height:190px;
+  min-height:170px;
   display:flex;
   align-items:center;
   justify-content:center;
-  flex-direction:column;
   color:var(--muted);
-  font-size:12px;
-  text-align:center;
-}
-
-.chart-placeholder .chart-circle{
-  width:125px;
-  height:125px;
-  border-radius:50%;
-  border:17px solid #e9efeb;
-  display:grid;
-  place-items:center;
-  margin-bottom:14px;
-}
-
-.chart-circle span{
-  font-size:25px;
-}
-
-.chart-legend{
-  display:flex;
-  justify-content:center;
-  gap:15px;
-  font-size:10px;
-  color:var(--muted);
-}
-
-.legend-dot{
-  width:8px;
-  height:8px;
-  display:inline-block;
-  border-radius:50%;
-  margin-right:4px;
-}
-
-.green-dot{background:var(--green2)}
-.red-dot{background:var(--red)}
-
-.form-control{
-  width:100%;
-  border:1px solid var(--border);
-  background:#fff;
-  border-radius:12px;
-  padding:12px 13px;
-  outline:none;
-  color:var(--text);
   font-size:13px;
 }
 
-.form-control:focus{
-  border-color:var(--green2);
-  box-shadow:0 0 0 3px rgba(36,91,73,.08);
-}
-
-.form-group{
-  margin-bottom:15px;
-}
-
-.form-group label{
-  display:block;
-  font-size:12px;
-  font-weight:700;
-  margin-bottom:8px;
-}
-
-textarea.form-control{
-  min-height:90px;
-  resize:vertical;
-}
-
-.primary-btn{
-  background:var(--green);
-  color:white;
-  border:0;
-  border-radius:12px;
-  padding:13px 18px;
-  font-weight:700;
-  font-size:13px;
-}
-
-.secondary-btn{
-  background:var(--green3);
-  color:var(--green);
-  border:0;
-  border-radius:12px;
-  padding:12px 15px;
-  font-weight:700;
-  font-size:12px;
-}
-
-.danger-btn{
-  background:var(--red-bg);
-  color:var(--red);
-  border:0;
-  border-radius:12px;
-  padding:10px 13px;
-  font-size:12px;
-  font-weight:700;
-}
+/* AI */
 
 .ai-intro{
-  background:linear-gradient(120deg,#173c32,#28634e);
+  background:linear-gradient(135deg,#173c32,#39785b);
   color:white;
-  padding:23px;
-  border-radius:19px;
-  margin-bottom:20px;
+  border-radius:20px;
+  padding:22px;
+  margin-bottom:17px;
 }
 
-.ai-intro h3{
-  font-size:20px;
-  margin-bottom:7px;
+.ai-intro h2{
+  font-size:21px;
+  margin-bottom:8px;
 }
 
 .ai-intro p{
-  color:#d6e5dd;
-  font-size:12px;
-  line-height:1.7;
+  font-size:13px;
+  opacity:.85;
+  line-height:1.5;
 }
 
-.ai-mode-grid{
+.ai-modes{
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:11px;
-  margin-bottom:20px;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin-bottom:17px;
 }
 
 .ai-mode{
+  padding:14px 7px;
   background:white;
   border:1px solid var(--border);
-  border-radius:15px;
-  padding:16px 10px;
+  border-radius:14px;
   text-align:center;
-  cursor:pointer;
+  color:var(--text);
 }
 
 .ai-mode.active{
-  border:2px solid var(--green2);
-  background:var(--green3);
-}
-
-.ai-mode .emoji{
-  font-size:25px;
-  margin-bottom:8px;
-}
-
-.ai-mode strong{
-  display:block;
-  font-size:11px;
+  border:2px solid var(--green);
+  background:#edf5ef;
 }
 
 .ai-mode span{
   display:block;
-  font-size:9px;
-  color:var(--muted);
-  margin-top:5px;
+  font-size:23px;
+  margin-bottom:7px;
+}
+
+.ai-mode strong{
+  font-size:11px;
 }
 
 .ai-form{
-  padding:20px;
-}
-
-.ai-result{
-  padding:20px;
-  margin-top:18px;
-  line-height:1.8;
-  font-size:13px;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
   display:none;
 }
 
-.ai-result.show{
+.ai-form.active{
   display:block;
+}
+
+.form-group{
+  margin-bottom:14px;
+}
+
+.form-group label{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:7px;
+}
+
+.form-control{
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:white;
+  color:var(--text);
+  outline:none;
+}
+
+.form-control:focus{
+  border-color:var(--green2);
+}
+
+textarea.form-control{
+  resize:vertical;
+  min-height:85px;
 }
 
 .ai-status{
   font-size:12px;
-  color:var(--muted);
   margin-top:12px;
+  line-height:1.5;
+}
+
+.ai-status.success{
+  color:#16865b;
 }
 
 .ai-status.error{
   color:var(--red);
 }
 
-.ai-status.success{
-  color:var(--green2);
+.ai-result{
+  display:none;
+  background:white;
+  border-radius:17px;
+  padding:18px;
+  margin-top:15px;
+  line-height:1.7;
+  font-size:13px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  box-shadow:var(--shadow);
 }
 
-.history-tools{
+.ai-result.show{
+  display:block;
+}
+
+/* RIWAYAT */
+
+.filter-row{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:12px;
-  margin-bottom:18px;
+  gap:10px;
+  margin-bottom:15px;
 }
 
-.history-table-wrap{
+.table-wrap{
   overflow-x:auto;
 }
 
-.history-table{
+table{
   width:100%;
   border-collapse:collapse;
-  min-width:650px;
-}
-
-.history-table th{
-  font-size:11px;
-  color:var(--muted);
-  text-align:left;
-  padding:13px 10px;
-  background:#f8faf8;
-}
-
-.history-table td{
   font-size:12px;
-  padding:14px 10px;
+  min-width:520px;
+}
+
+th,td{
+  text-align:left;
+  padding:12px 9px;
   border-bottom:1px solid var(--border);
 }
 
-.type-badge{
-  display:inline-block;
-  padding:5px 9px;
-  border-radius:20px;
-  font-size:10px;
+th{
+  background:#f4f7f5;
+  color:var(--muted);
   font-weight:700;
 }
 
-.type-badge.income{
-  background:var(--green3);
-  color:var(--green2);
-}
-
-.type-badge.expense{
-  background:var(--red-bg);
-  color:var(--red);
-}
-
-.table-actions{
-  display:flex;
-  gap:6px;
-}
-
-.table-actions button{
-  border:0;
-  padding:7px 9px;
-  border-radius:8px;
-  font-size:11px;
-  background:var(--blue-bg);
-  color:var(--blue);
-}
-
-.table-actions .delete{
-  background:var(--red-bg);
-  color:var(--red);
-}
-
-.settings-list{
-  display:flex;
-  flex-direction:column;
-  gap:13px;
-}
+/* PENGATURAN */
 
 .setting-item{
-  padding:17px;
   display:flex;
-  justify-content:space-between;
   align-items:center;
-  gap:15px;
+  justify-content:space-between;
+  gap:12px;
+  padding:15px 0;
+  border-bottom:1px solid var(--border);
 }
 
-.setting-item h4{
-  font-size:13px;
-  margin-bottom:5px;
+.setting-item:last-child{
+  border-bottom:0;
 }
 
-.setting-item p{
+.setting-info strong{
+  font-size:14px;
+}
+
+.setting-info small{
+  display:block;
   color:var(--muted);
   font-size:11px;
+  margin-top:5px;
 }
 
-.setting-status{
-  font-size:11px;
-  color:var(--green2);
-  font-weight:700;
-}
+/* NAVIGASI */
 
 .bottom-nav{
   position:fixed;
+  z-index:20;
   bottom:0;
-  left:0;
-  right:0;
-  z-index:50;
-  background:rgba(255,255,255,.96);
-  backdrop-filter:blur(12px);
-  border-top:1px solid var(--border);
-  display:flex;
-  justify-content:center;
-  padding:9px 10px calc(9px + env(safe-area-inset-bottom));
-}
-
-.nav-inner{
+  left:50%;
+  transform:translateX(-50%);
   width:100%;
-  max-width:650px;
+  max-width:1100px;
+  background:white;
+  border-top:1px solid var(--border);
   display:grid;
   grid-template-columns:repeat(4,1fr);
+  padding:9px 5px calc(9px + env(safe-area-inset-bottom));
 }
 
-.nav-btn{
-  border:0;
-  background:none;
-  color:#98a39c;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:5px;
+.nav-item{
+  background:transparent;
+  color:var(--muted);
+  text-align:center;
   font-size:10px;
-  padding:7px 3px;
+  padding:5px 2px;
 }
 
-.nav-btn .nav-icon{
-  font-size:20px;
+.nav-item span{
+  display:block;
+  font-size:21px;
+  margin-bottom:4px;
 }
 
-.nav-btn.active{
+.nav-item.active{
   color:var(--green);
   font-weight:800;
 }
+
+/* MODAL */
 
 .modal{
   display:none;
   position:fixed;
   inset:0;
-  z-index:100;
-  background:rgba(12,30,22,.55);
-  padding:18px;
+  z-index:50;
+  background:rgba(0,0,0,.48);
   align-items:center;
   justify-content:center;
+  padding:15px;
 }
 
 .modal.show{
   display:flex;
 }
 
-.modal-box{
+.modal-content{
   background:white;
-  border-radius:20px;
-  padding:23px;
   width:100%;
-  max-width:460px;
+  max-width:470px;
   max-height:90vh;
   overflow-y:auto;
+  border-radius:20px;
+  padding:20px;
 }
 
-.modal-head{
+.modal-header{
   display:flex;
-  align-items:center;
   justify-content:space-between;
-  margin-bottom:20px;
+  align-items:center;
+  margin-bottom:18px;
 }
 
-.modal-head h3{
+.modal-header h3{
   font-size:18px;
 }
 
-.close-modal{
-  border:0;
+.close-button{
   background:#f1f4f2;
-  width:33px;
-  height:33px;
-  border-radius:10px;
+  width:32px;
+  height:32px;
+  border-radius:50%;
   font-size:18px;
 }
 
 .modal-actions{
   display:flex;
   gap:10px;
-  margin-top:20px;
+  margin-top:18px;
 }
 
 .modal-actions button{
   flex:1;
 }
 
-.loading{
-  opacity:.65;
-  pointer-events:none;
-}
+/* RESPONSIVE */
 
-.footer{
-  text-align:center;
-  color:var(--muted);
-  font-size:10px;
-  padding:25px 10px 5px;
-}
-
-@media(min-width:800px){
-  .app{
-    padding-bottom:30px;
+@media(min-width:700px){
+  .content{
+    padding:25px;
   }
 
-  .bottom-nav{
-    position:sticky;
-    bottom:0;
+  .summary-grid{
+    grid-template-columns:repeat(3,1fr);
+  }
+
+  .quick-actions{
+    grid-template-columns:repeat(2,1fr);
   }
 }
 
-@media(max-width:650px){
-  .topbar{
-    padding:17px 18px;
+@media(max-width:380px){
+  .content{
+    padding:13px;
   }
 
-  .container{
-    padding:20px 14px;
+  .balance-amount{
+    font-size:25px;
   }
 
-  .section-head h2{
-    font-size:19px;
-  }
-
-  .balance-card{
-    padding:21px;
-  }
-
-  .balance-value{
-    font-size:27px;
-  }
-
-  .stats-grid{
-    gap:10px;
-  }
-
-  .stat-card{
-    padding:14px 11px;
-    gap:9px;
-  }
-
-  .stat-icon{
-    width:36px;
-    height:36px;
-    font-size:17px;
-  }
-
-  .stat-info strong{
-    font-size:13px;
-  }
-
-  .stat-info p{
-    font-size:10px;
-  }
-
-  .content-grid{
-    grid-template-columns:1fr;
-  }
-
-  .ai-mode-grid{
-    gap:7px;
+  .ai-modes{
+    gap:5px;
   }
 
   .ai-mode{
-    padding:13px 5px;
+    padding:11px 3px;
   }
 
   .ai-mode strong{
     font-size:10px;
-  }
-
-  .history-tools{
-    grid-template-columns:1fr 1fr;
-  }
-
-  .top-date{
-    font-size:10px;
-  }
-}
-
-@media(max-width:370px){
-  .balance-bottom{
-    gap:15px;
-  }
-
-  .balance-bottom strong{
-    font-size:12px;
-  }
-
-  .quick-btn{
-    font-size:11px;
-    padding:13px 8px;
   }
 }
 </style>
@@ -904,353 +623,205 @@ textarea.form-control{
 
 <div class="app">
 
-  <!-- HEADER -->
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-icon">💰</div>
+  <header class="header">
+    <div class="header-top">
       <div>
-        <h1>Family Finance</h1>
-        <p>Keuangan Keluarga</p>
+        <div class="brand">💚 Family Finance</div>
+        <div class="header-subtitle">Keuangan Keluarga</div>
       </div>
-    </div>
-    <div class="top-date" id="todayLabel">
-      Memuat tanggal...
+      <div class="header-date" id="headerDate">Memuat tanggal...</div>
     </div>
   </header>
 
+  <main class="content">
 
-  <main class="container">
+    <!-- DASHBOARD -->
+    <section class="page active" id="dashboardPage">
 
-    <!-- =================================
-         HALAMAN DASHBOARD
-    ================================== -->
-    <section class="page active" id="homePage">
+      <div class="section-title">Dashboard</div>
 
-      <div class="section-head">
-        <div>
-          <h2>Dashboard</h2>
-          <p>Ringkasan keuangan keluarga</p>
-        </div>
-
-        <select class="month-select" id="homeMonth">
-          <option value="">Memuat...</option>
-        </select>
-      </div>
-
-
-      <!-- SALDO -->
       <div class="balance-card">
-        <div class="balance-label">Total Saldo Bulan Ini</div>
-
-        <div class="balance-value" id="balance">
-          Rp0
-        </div>
-
-        <div class="balance-bottom">
-          <div>
-            <span>Jumlah pemasukan</span>
-            <strong id="balanceIncome">Rp0</strong>
-          </div>
-
-          <div>
-            <span>Jumlah pengeluaran</span>
-            <strong id="balanceExpense">Rp0</strong>
-          </div>
-        </div>
+        <div class="balance-label">Saldo Bulan Ini</div>
+        <div class="balance-amount" id="balanceAmount">Rp0</div>
+        <div class="balance-month" id="balanceMonth">Ringkasan keuangan keluarga</div>
       </div>
 
+      <div class="summary-grid">
 
-      <!-- STATISTIK -->
-      <div class="stats-grid">
-
-        <div class="card stat-card">
-          <div class="stat-icon income-icon">📥</div>
-          <div class="stat-info">
-            <p>Total Pemasukan</p>
-            <strong id="incomeTotal">Rp0</strong>
-          </div>
+        <div class="summary-card">
+          <div class="summary-icon">📥</div>
+          <div class="summary-label">Total Pemasukan</div>
+          <div class="summary-value income-value" id="totalIncome">Rp0</div>
         </div>
 
-        <div class="card stat-card">
-          <div class="stat-icon expense-icon">📤</div>
-          <div class="stat-info">
-            <p>Total Pengeluaran</p>
-            <strong id="expenseTotal">Rp0</strong>
-          </div>
+        <div class="summary-card">
+          <div class="summary-icon">📤</div>
+          <div class="summary-label">Total Pengeluaran</div>
+          <div class="summary-value expense-value" id="totalExpense">Rp0</div>
         </div>
 
       </div>
 
-
-      <!-- TOMBOL CEPAT -->
       <div class="quick-actions">
-        <button class="quick-btn" onclick="openTransaction('pemasukan')">
-          <span>＋</span> Tambah Pemasukan
+
+        <button class="action-button" onclick="openTransaction('pemasukan')">
+          <span>➕</span>
+          Tambah Pemasukan
+          <small>Catat uang masuk</small>
         </button>
 
-        <button class="quick-btn expense" onclick="openTransaction('pengeluaran')">
-          <span>＋</span> Tambah Pengeluaran
+        <button class="action-button" onclick="openTransaction('pengeluaran')">
+          <span>➖</span>
+          Tambah Pengeluaran
+          <small>Catat uang keluar</small>
         </button>
+
       </div>
 
-
-      <!-- TRANSAKSI DAN GRAFIK -->
-      <div class="content-grid">
-
-        <div class="card panel">
-          <div class="panel-title">
-            <h3>Transaksi Terbaru</h3>
-            <button onclick="showPage('historyPage')">
-              Lihat Semua →
-            </button>
-          </div>
-
-          <div class="transaction-list" id="recentList">
-            <div class="empty-state">
-              <div>📋</div>
-              Memuat transaksi...
-            </div>
-          </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Transaksi Terbaru</div>
+          <button class="secondary-button" onclick="showPage('history')">Lihat Semua</button>
         </div>
-
-
-        <div class="card panel">
-          <div class="panel-title">
-            <h3>Ringkasan Keuangan</h3>
-          </div>
-
-          <div class="chart-placeholder" id="donut">
-            <div class="chart-circle">
-              <span>📊</span>
-            </div>
-            Data grafik akan ditampilkan setelah transaksi dimuat.
-          </div>
-
-          <div class="chart-legend">
-            <span><i class="legend-dot green-dot"></i>Pemasukan</span>
-            <span><i class="legend-dot red-dot"></i>Pengeluaran</span>
-          </div>
+        <div class="transaction-list" id="recentTransactions">
+          <div class="empty-state">Memuat transaksi...</div>
         </div>
+      </div>
 
+      <div class="card">
+        <div class="card-title">Grafik Keuangan</div>
+        <div class="chart-placeholder" id="financeChart">
+          Grafik akan tampil setelah data tersedia.
+        </div>
       </div>
 
     </section>
 
 
-
-    <!-- =================================
-         HALAMAN AI DAPUR PINTAR
-    ================================== -->
-    <section class="page" id="kitchenPage">
-
-      <div class="section-head">
-        <div>
-          <h2>AI Dapur Pintar 🍳</h2>
-          <p>Asisten masak dan belanja keluarga</p>
-        </div>
-      </div>
+    <!-- AI DAPUR PINTAR -->
+    <section class="page" id="aiPage">
 
       <div class="ai-intro">
-        <h3>Masak Lebih Hemat!</h3>
+        <h2>🍳 AI Dapur Pintar</h2>
         <p>
-          Gunakan AI untuk mencari resep, membuat menu mingguan,
-          dan menyusun daftar belanja sesuai anggaran keluarga.
+          Bantu keluarga membuat resep, menyusun menu mingguan,
+          dan menghitung kebutuhan belanja.
         </p>
       </div>
 
+      <div class="ai-modes">
 
-      <!-- PILIH MODE AI -->
-      <div class="ai-mode-grid">
-
-        <div class="ai-mode active"
-             data-mode="resep"
-             onclick="selectAIMode('resep')">
-          <div class="emoji">🍲</div>
+        <button class="ai-mode active" data-mode="resep" onclick="selectAIMode('resep')">
+          <span>🍲</span>
           <strong>Resep</strong>
-          <span>Cari ide masakan</span>
-        </div>
-
-        <div class="ai-mode"
-             data-mode="mingguan"
-             onclick="selectAIMode('mingguan')">
-          <div class="emoji">📅</div>
-          <strong>Menu Mingguan</strong>
-          <span>Menu 7 hari</span>
-        </div>
-
-        <div class="ai-mode"
-             data-mode="belanja"
-             onclick="selectAIMode('belanja')">
-          <div class="emoji">🛒</div>
-          <strong>Daftar Belanja</strong>
-          <span>Hitung kebutuhan</span>
-        </div>
-
-      </div>
-
-
-      <!-- FORM AI -->
-      <div class="card ai-form">
-
-        <!-- MODE RESEP -->
-        <div id="aiResepForm">
-
-          <div class="form-group">
-            <label>Bahan yang tersedia</label>
-            <textarea
-              class="form-control"
-              id="aiBahan"
-              placeholder="Contoh: ayam, telur, wortel, kentang, bawang..."
-            ></textarea>
-          </div>
-
-          <div class="form-group">
-            <label>Preferensi masakan</label>
-            <input
-              class="form-control"
-              id="aiPreferensi"
-              placeholder="Contoh: masakan rumahan, pedas, sederhana"
-            >
-          </div>
-
-          <div class="form-group">
-            <label>Jumlah anggota keluarga</label>
-            <input
-              class="form-control"
-              id="aiAnggota"
-              type="number"
-              min="1"
-              value="4"
-            >
-          </div>
-
-          <div class="form-group">
-            <label>Pantangan makanan (opsional)</label>
-            <input
-              class="form-control"
-              id="aiPantangan"
-              placeholder="Contoh: tidak pedas, tidak seafood"
-            >
-          </div>
-
-        </div>
-
-
-        <!-- MODE MENU MINGGUAN -->
-        <div id="aiMingguanForm" style="display:none">
-
-          <div class="form-group">
-            <label>Bahan yang tersedia</label>
-            <textarea
-              class="form-control"
-              id="aiBahanMingguan"
-              placeholder="Masukkan bahan yang tersedia di rumah..."
-            ></textarea>
-          </div>
-
-          <div class="form-group">
-            <label>Jumlah anggota keluarga</label>
-            <input
-              class="form-control"
-              id="aiAnggotaMingguan"
-              type="number"
-              min="1"
-              value="4"
-            >
-          </div>
-
-          <div class="form-group">
-            <label>Anggaran makan 7 hari</label>
-            <input
-              class="form-control"
-              id="aiAnggaranMingguan"
-              type="number"
-              placeholder="Contoh: 500000"
-            >
-          </div>
-
-          <div class="form-group">
-            <label>Pantangan makanan</label>
-            <input
-              class="form-control"
-              id="aiPantanganMingguan"
-              placeholder="Opsional"
-            >
-          </div>
-
-        </div>
-
-
-        <!-- MODE DAFTAR BELANJA -->
-        <div id="aiBelanjaForm" style="display:none">
-
-          <div class="form-group">
-            <label>Menu atau masakan yang direncanakan</label>
-            <textarea
-              class="form-control"
-              id="aiMenu"
-              placeholder="Contoh: ayam kecap, sayur sop, telur balado..."
-            ></textarea>
-          </div>
-
-          <div class="form-group">
-            <label>Jumlah anggota keluarga</label>
-            <input
-              class="form-control"
-              id="aiAnggotaBelanja"
-              type="number"
-              min="1"
-              value="4"
-            >
-          </div>
-
-          <div class="form-group">
-            <label>Anggaran belanja</label>
-            <input
-              class="form-control"
-              id="aiAnggaran"
-              type="number"
-              placeholder="Contoh: 300000"
-            >
-          </div>
-
-        </div>
-
-
-        <button
-          class="primary-btn"
-          id="btnRunAI"
-          style="width:100%"
-          onclick="runAI()">
-          ✨ Buatkan untuk Saya
         </button>
 
-        <div class="ai-status" id="aiStatus"></div>
+        <button class="ai-mode" data-mode="mingguan" onclick="selectAIMode('mingguan')">
+          <span>📅</span>
+          <strong>Menu Mingguan</strong>
+        </button>
+
+        <button class="ai-mode" data-mode="belanja" onclick="selectAIMode('belanja')">
+          <span>🛒</span>
+          <strong>Daftar Belanja</strong>
+        </button>
 
       </div>
 
+      <!-- FORM RESEP -->
+      <div class="card ai-form active" id="aiResepForm">
 
-      <!-- HASIL AI -->
-      <div class="card ai-result" id="aiResult"></div>
+        <div class="card-title">🍲 Buat Resep Masakan</div>
+
+        <div class="form-group">
+          <label>Bahan yang tersedia</label>
+          <textarea class="form-control" id="aiBahan" placeholder="Contoh: ayam, telur, wortel, kentang"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Preferensi masakan</label>
+          <input class="form-control" id="aiPreferensi" placeholder="Contoh: masakan sederhana dan hemat">
+        </div>
+
+        <div class="form-group">
+          <label>Jumlah anggota keluarga</label>
+          <input class="form-control" id="aiAnggota" type="number" min="1" value="4">
+        </div>
+
+        <div class="form-group">
+          <label>Pantangan makanan</label>
+          <input class="form-control" id="aiPantangan" placeholder="Contoh: tidak pedas">
+        </div>
+
+      </div>
+
+      <!-- FORM MENU MINGGUAN -->
+      <div class="card ai-form" id="aiMingguanForm">
+
+        <div class="card-title">📅 Menu Makan 7 Hari</div>
+
+        <div class="form-group">
+          <label>Bahan yang tersedia (opsional)</label>
+          <textarea class="form-control" id="aiBahanMingguan" placeholder="Masukkan bahan yang tersedia"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Jumlah anggota keluarga</label>
+          <input class="form-control" id="aiAnggotaMingguan" type="number" min="1" value="4">
+        </div>
+
+        <div class="form-group">
+          <label>Anggaran belanja</label>
+          <input class="form-control" id="aiAnggaranMingguan" type="number" min="0" placeholder="Contoh: 500000">
+        </div>
+
+        <div class="form-group">
+          <label>Pantangan makanan</label>
+          <input class="form-control" id="aiPantanganMingguan" placeholder="Contoh: tidak makan seafood">
+        </div>
+
+      </div>
+
+      <!-- FORM DAFTAR BELANJA -->
+      <div class="card ai-form" id="aiBelanjaForm">
+
+        <div class="card-title">🛒 Buat Daftar Belanja</div>
+
+        <div class="form-group">
+          <label>Menu makanan</label>
+          <textarea class="form-control" id="aiMenu" placeholder="Masukkan menu makanan yang akan dimasak"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Jumlah anggota keluarga</label>
+          <input class="form-control" id="aiAnggotaBelanja" type="number" min="1" value="4">
+        </div>
+
+        <div class="form-group">
+          <label>Anggaran belanja</label>
+          <input class="form-control" id="aiAnggaran" type="number" min="0" placeholder="Contoh: 300000">
+        </div>
+
+      </div>
+
+      <button class="primary-button full-button" id="btnRunAI" onclick="runAI()">
+        🍲 Buatkan Resep
+      </button>
+
+      <div class="ai-status" id="aiStatus"></div>
+
+      <div class="ai-result" id="aiResult"></div>
 
     </section>
 
 
-
-    <!-- =================================
-         HALAMAN RIWAYAT
-    ================================== -->
+    <!-- RIWAYAT -->
     <section class="page" id="historyPage">
 
-      <div class="section-head">
-        <div>
-          <h2>Riwayat Transaksi</h2>
-          <p>Semua pemasukan dan pengeluaran</p>
-        </div>
-      </div>
+      <div class="section-title">Riwayat Transaksi</div>
+      <div class="section-subtitle">Lihat dan kelola transaksi keluarga.</div>
 
-
-      <div class="history-tools">
+      <div class="filter-row">
 
         <select class="form-control" id="historyMonth">
           <option value="">Semua Bulan</option>
@@ -1264,122 +835,73 @@ textarea.form-control{
 
       </div>
 
-
-      <div class="card panel">
-
-        <div class="panel-title">
-          <h3>Daftar Transaksi</h3>
-          <button onclick="loadHistory()">↻ Refresh</button>
-        </div>
-
-        <div class="history-table-wrap">
-
-          <table class="history-table">
-
+      <div class="card">
+        <div class="table-wrap">
+          <table>
             <thead>
               <tr>
                 <th>Tanggal</th>
-                <th>Jenis</th>
-                <th>Kategori / Sumber</th>
                 <th>Keterangan</th>
+                <th>Jenis</th>
                 <th>Nominal</th>
                 <th>Aksi</th>
               </tr>
             </thead>
-
             <tbody id="historyTable">
               <tr>
-                <td colspan="6">
-                  <div class="empty-state">
-                    Memuat riwayat transaksi...
-                  </div>
-                </td>
+                <td colspan="5" class="empty-state">Memuat data...</td>
               </tr>
             </tbody>
-
           </table>
-
         </div>
-
       </div>
 
     </section>
 
 
-
-    <!-- =================================
-         HALAMAN PENGATURAN
-    ================================== -->
+    <!-- PENGATURAN -->
     <section class="page" id="settingsPage">
 
-      <div class="section-head">
-        <div>
-          <h2>Pengaturan</h2>
-          <p>Pengaturan dan koneksi aplikasi</p>
-        </div>
-      </div>
+      <div class="section-title">Pengaturan</div>
 
+      <div class="card">
 
-      <div class="settings-list">
+        <div class="card-title">Koneksi Database</div>
 
-        <div class="card setting-item">
-          <div>
-            <h4>☁️ Koneksi Database</h4>
-            <p>Status koneksi Google Sheets</p>
+        <div class="setting-item">
+          <div class="setting-info">
+            <strong>Status Koneksi</strong>
+            <small id="connectionStatus">Memeriksa koneksi...</small>
           </div>
-          <span class="setting-status" id="connectionStatus">
-            Memeriksa...
-          </span>
+          <span>🌐</span>
         </div>
 
-
-        <div class="card setting-item">
-          <div>
-            <h4>🔄 Sinkronisasi Data</h4>
-            <p>Ambil data terbaru dari Google Sheets</p>
-          </div>
-          <button class="secondary-btn" onclick="refreshAllData()">
-            Refresh
-          </button>
-        </div>
-
-
-        <div class="card setting-item">
-          <div>
-            <h4>🗄️ Arsip Transaksi</h4>
-            <p>Melihat transaksi yang sudah dihapus</p>
-          </div>
-          <button class="secondary-btn" onclick="showArchive()">
-            Lihat Arsip
-          </button>
-        </div>
-
-
-        <div class="card setting-item">
-          <div>
-            <h4>🌙 Tampilan Gelap</h4>
-            <p>Ubah tampilan aplikasi</p>
-          </div>
-          <button class="secondary-btn" id="darkModeBtn" onclick="toggleDarkMode()">
-            Aktifkan
-          </button>
-        </div>
-
-
-        <div class="card setting-item">
-          <div>
-            <h4>🤖 Gemini AI</h4>
-            <p>Uji koneksi AI Dapur Pintar</p>
-          </div>
-          <button class="secondary-btn" onclick="testAI()">
-            Tes AI
-          </button>
-        </div>
+        <button class="primary-button full-button" onclick="refreshAllData()">
+          🔄 Refresh Data
+        </button>
 
       </div>
 
-      <div class="footer">
-        FAMILY FINANCE • KEUANGAN KELUARGA
+      <div class="card">
+
+        <div class="card-title">Pengelolaan Data</div>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <strong>Arsip Transaksi</strong>
+            <small>Lihat transaksi yang pernah dihapus.</small>
+          </div>
+          <button class="secondary-button" onclick="showArchive()">Buka Arsip</button>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <strong>Tes Gemini AI</strong>
+            <small>Periksa koneksi AI Dapur Pintar.</small>
+          </div>
+          <button class="secondary-button" onclick="testAI()">Tes AI</button>
+        </div>
+
       </div>
 
     </section>
@@ -1387,171 +909,94 @@ textarea.form-control{
   </main>
 
 
-  <!-- =================================
-       NAVIGASI BAWAH
-  ================================== -->
+  <!-- NAVIGASI BAWAH -->
   <nav class="bottom-nav">
 
-    <div class="nav-inner">
+    <button class="nav-item active" onclick="showPage('dashboard')" data-page="dashboard">
+      <span>🏠</span>
+      Beranda
+    </button>
 
-      <button class="nav-btn active"
-              data-page="homePage"
-              onclick="showPage('homePage')">
-        <span class="nav-icon">🏠</span>
-        <span>Beranda</span>
-      </button>
+    <button class="nav-item" onclick="showPage('ai')" data-page="ai">
+      <span>🍳</span>
+      Dapur Pintar
+    </button>
 
-      <button class="nav-btn"
-              data-page="kitchenPage"
-              onclick="showPage('kitchenPage')">
-        <span class="nav-icon">🍳</span>
-        <span>Dapur AI</span>
-      </button>
+    <button class="nav-item" onclick="showPage('history')" data-page="history">
+      <span>📋</span>
+      Riwayat
+    </button>
 
-      <button class="nav-btn"
-              data-page="historyPage"
-              onclick="showPage('historyPage')">
-        <span class="nav-icon">📋</span>
-        <span>Riwayat</span>
-      </button>
-
-      <button class="nav-btn"
-              data-page="settingsPage"
-              onclick="showPage('settingsPage')">
-        <span class="nav-icon">⚙️</span>
-        <span>Pengaturan</span>
-      </button>
-
-    </div>
+    <button class="nav-item" onclick="showPage('settings')" data-page="settings">
+      <span>⚙️</span>
+      Pengaturan
+    </button>
 
   </nav>
 
 </div>
 
 
-
-<!-- =================================
-     MODAL TAMBAH / EDIT TRANSAKSI
-================================== -->
+<!-- MODAL TRANSAKSI -->
 <div class="modal" id="txModal">
 
-  <div class="modal-box">
+  <div class="modal-content">
 
-    <div class="modal-head">
-      <h3 id="modalTitle">Tambah Transaksi</h3>
-      <button class="close-modal" onclick="closeTransaction()">
-        ×
-      </button>
+    <div class="modal-header">
+      <h3 id="txModalTitle">Tambah Transaksi</h3>
+      <button class="close-button" onclick="closeTransaction()">×</button>
     </div>
 
+    <input type="hidden" id="txId">
+    <input type="hidden" id="txType">
 
-    <form id="transactionForm" onsubmit="saveTransaction(event)">
+    <div class="form-group">
+      <label>Tanggal</label>
+      <input class="form-control" type="date" id="txDate">
+    </div>
 
-      <input type="hidden" id="txId">
-      <input type="hidden" id="txType">
+    <div class="form-group">
+      <label>Kategori</label>
+      <input class="form-control" id="txCategory" placeholder="Contoh: Makanan">
+    </div>
 
+    <div class="form-group">
+      <label>Sumber / Penerima</label>
+      <input class="form-control" id="txSource" placeholder="Contoh: Gaji atau Toko">
+    </div>
 
-      <div class="form-group">
-        <label>Tanggal</label>
-        <input
-          class="form-control"
-          type="date"
-          id="txDate"
-          required
-        >
-      </div>
+    <div class="form-group">
+      <label>Keterangan</label>
+      <textarea class="form-control" id="txDescription" placeholder="Keterangan transaksi"></textarea>
+    </div>
 
+    <div class="form-group">
+      <label>Nominal (Rp)</label>
+      <input class="form-control" type="number" id="txAmount" min="0" placeholder="Masukkan nominal">
+    </div>
 
-      <div class="form-group" id="categoryGroup">
-        <label id="categoryLabel">Kategori</label>
-        <input
-          class="form-control"
-          type="text"
-          id="txCategory"
-          placeholder="Contoh: Makanan, Transportasi"
-        >
-      </div>
-
-
-      <div class="form-group" id="sourceGroup">
-        <label>Sumber Pemasukan</label>
-        <input
-          class="form-control"
-          type="text"
-          id="txSource"
-          placeholder="Contoh: Gaji, Usaha, Bonus"
-        >
-      </div>
-
-
-      <div class="form-group">
-        <label>Keterangan</label>
-        <textarea
-          class="form-control"
-          id="txDescription"
-          placeholder="Masukkan keterangan transaksi..."
-        ></textarea>
-      </div>
-
-
-      <div class="form-group">
-        <label>Nominal (Rp)</label>
-        <input
-          class="form-control"
-          type="number"
-          id="txAmount"
-          min="1"
-          step="1"
-          placeholder="Contoh: 50000"
-          required
-        >
-      </div>
-
-
-      <div class="modal-actions">
-
-        <button
-          type="button"
-          class="secondary-btn"
-          onclick="closeTransaction()">
-          Batal
-        </button>
-
-        <button
-          type="submit"
-          class="primary-btn"
-          id="saveTxBtn">
-          Simpan Transaksi
-        </button>
-
-      </div>
-
-    </form>
+    <div class="modal-actions">
+      <button class="secondary-button" onclick="closeTransaction()">Batal</button>
+      <button class="primary-button" id="saveTxBtn" onclick="saveTransaction()">Simpan</button>
+    </div>
 
   </div>
 
 </div>
 
 
-
-<!-- =================================
-     MODAL ARSIP
-================================== -->
+<!-- MODAL ARSIP -->
 <div class="modal" id="archiveModal">
 
-  <div class="modal-box">
+  <div class="modal-content">
 
-    <div class="modal-head">
+    <div class="modal-header">
       <h3>Arsip Transaksi</h3>
-      <button class="close-modal" onclick="closeArchive()">
-        ×
-      </button>
+      <button class="close-button" onclick="closeArchive()">×</button>
     </div>
 
     <div id="archiveList">
-      <div class="empty-state">
-        Memuat arsip...
-      </div>
+      <div class="empty-state">Memuat arsip...</div>
     </div>
 
   </div>
@@ -1559,74 +1004,71 @@ textarea.form-control{
 </div>
 
 
-
+<!-- JAVASCRIPT DILANJUTKAN PADA TAHAP 2 -->
 <script>
 
-/* =========================================================
-   1. KONFIGURASI KONEKSI GOOGLE APPS SCRIPT
-========================================================= */
-
+// URL GOOGLE APPS SCRIPT
 const API_URL = "https://script.google.com/macros/s/AKfycbz9vEcuwRIAn5S_CZroMe1E0ZRRc4OpYeEls6GdbINAjtLIpMSGUAOOTQVFcn0AGpDx/exec";
 
-let currentMonth = getLocalMonth();
-let allTransactions = [];
-let archiveTransactions = [];
+// Mode AI awal
 let currentAIMode = "resep";
-
-let isSavingTransaction = false;
 
 
 /* =========================================================
-   2. UTILITAS
+   FAMILY FINANCE - TAHAP 2
+   KONEKSI GOOGLE SHEETS + TRANSAKSI
 ========================================================= */
 
-function getLocalMonth(){
-  const d = new Date();
-  return d.getFullYear() + "-" +
-    String(d.getMonth() + 1).padStart(2, "0");
-}
+let allTransactions = [];
+let currentMonth = new Date().toISOString().slice(0, 7);
+let currentHistoryType = "semua";
 
-function getLocalDate(){
-  const d = new Date();
-  return d.getFullYear() + "-" +
-    String(d.getMonth() + 1).padStart(2, "0") + "-" +
-    String(d.getDate()).padStart(2, "0");
-}
+
+/* =========================================================
+   1. FUNGSI DASAR
+========================================================= */
 
 function formatRupiah(value){
-  return new Intl.NumberFormat("id-ID", {
+  return new Intl.NumberFormat("id-ID",{
     style:"currency",
     currency:"IDR",
     maximumFractionDigits:0
   }).format(Number(value) || 0);
 }
 
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g,function(char){
+    return {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#039;"
+    }[char];
+  });
+}
+
 function formatDate(value){
+
   if(!value) return "-";
 
-  const parts = String(value).split("-");
+  const date = String(value).slice(0,10);
+  const parts = date.split("-");
+
   if(parts.length !== 3) return value;
 
   return parts[2] + "/" + parts[1] + "/" + parts[0];
 }
 
-function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[char]);
-}
+function getToday(){
 
-function normalizeType(type){
-  const t = String(type || "").toLowerCase();
+  const now = new Date();
 
-  if(t === "income") return "pemasukan";
-  if(t === "expense") return "pengeluaran";
+  const year = now.getFullYear();
+  const month = String(now.getMonth()+1).padStart(2,"0");
+  const day = String(now.getDate()).padStart(2,"0");
 
-  return t;
+  return year + "-" + month + "-" + day;
 }
 
 function showMessage(message){
@@ -1635,30 +1077,24 @@ function showMessage(message){
 
 
 /* =========================================================
-   3. API GET DAN POST
+   2. KONEKSI GOOGLE APPS SCRIPT
 ========================================================= */
 
-async function apiGet(action, params = {}){
-  if(!API_URL || API_URL.includes("https://script.google.com/macros/s/AKfycbz9vEcuwRIAn5S_CZroMe1E0ZRRc4OpYeEls6GdbINAjtLIpMSGUAOOTQVFcn0AGpDx/exec")){
-    throw new Error("URL Google Apps Script belum diisi.");
-  }
+async function apiGet(action,params = {}){
 
   const query = new URLSearchParams({
-    action,
+    action:action,
     ...params
   });
 
-  const response = await fetch(
-    API_URL + "?" + query.toString(),
-    {
-      method:"GET",
-      redirect:"follow",
-      cache:"no-store"
-    }
-  );
+  const response = await fetch(API_URL + "?" + query.toString(),{
+    method:"GET",
+    redirect:"follow",
+    cache:"no-store"
+  });
 
   if(!response.ok){
-    throw new Error("Gagal menghubungi Google Apps Script.");
+    throw new Error("HTTP Error: " + response.status);
   }
 
   const result = await response.json();
@@ -1672,11 +1108,8 @@ async function apiGet(action, params = {}){
 
 
 async function apiPost(data){
-  if(!API_URL || API_URL.includes("https://script.google.com/macros/s/AKfycbz9vEcuwRIAn5S_CZroMe1E0ZRRc4OpYeEls6GdbINAjtLIpMSGUAOOTQVFcn0AGpDx/exec")){
-    throw new Error("URL Google Apps Script belum diisi.");
-  }
 
-  const response = await fetch(API_URL, {
+  const response = await fetch(API_URL,{
     method:"POST",
     redirect:"follow",
     headers:{
@@ -1686,13 +1119,13 @@ async function apiPost(data){
   });
 
   if(!response.ok){
-    throw new Error("Gagal mengirim data ke Google Apps Script.");
+    throw new Error("HTTP Error: " + response.status);
   }
 
   const result = await response.json();
 
   if(result.success === false){
-    throw new Error(result.message || "Permintaan gagal.");
+    throw new Error(result.message || "Proses gagal.");
   }
 
   return result;
@@ -1700,106 +1133,98 @@ async function apiPost(data){
 
 
 /* =========================================================
-   4. NAVIGASI HALAMAN
+   3. NAVIGASI HALAMAN
 ========================================================= */
 
-function showPage(pageId){
+function showPage(page){
 
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.remove("active");
+  const pages = {
+    dashboard:"dashboardPage",
+    ai:"aiPage",
+    history:"historyPage",
+    settings:"settingsPage"
+  };
+
+  Object.keys(pages).forEach(key => {
+
+    const element = document.getElementById(pages[key]);
+
+    if(element){
+      element.classList.toggle("active",key === page);
+    }
+
   });
 
-  document.querySelectorAll(".nav-btn").forEach(btn => {
-    btn.classList.remove("active");
+  document.querySelectorAll(".nav-item").forEach(item => {
+    item.classList.toggle(
+      "active",
+      item.dataset.page === page
+    );
   });
 
-  const page = document.getElementById(pageId);
-
-  if(page){
-    page.classList.add("active");
+  if(page === "dashboard"){
+    loadDashboard();
   }
 
-  const nav = document.querySelector(
-    '.nav-btn[data-page="' + pageId + '"]'
-  );
-
-  if(nav){
-    nav.classList.add("active");
-  }
-
-  if(pageId === "historyPage"){
+  if(page === "history"){
     loadHistory();
   }
 
-  if(pageId === "homePage"){
-    loadDashboard();
+  if(page === "settings"){
+    checkConnection();
   }
+
 }
 
 
 /* =========================================================
-   5. PILIHAN BULAN
+   4. INISIALISASI APLIKASI
 ========================================================= */
 
 function initializeMonthSelectors(){
 
-  const home = document.getElementById("homeMonth");
-  const history = document.getElementById("historyMonth");
-
-  const options = [];
+  const historyMonth = document.getElementById("historyMonth");
 
   const now = new Date();
 
-  for(let i = 0; i < 24; i++){
+  const monthNames = [
+    "Januari","Februari","Maret","April",
+    "Mei","Juni","Juli","Agustus",
+    "September","Oktober","November","Desember"
+  ];
 
-    const d = new Date(
-      now.getFullYear(),
-      now.getMonth() - i,
-      1
-    );
+  for(let year = now.getFullYear(); year >= now.getFullYear()-3; year--){
 
-    const month = d.getFullYear() + "-" +
-      String(d.getMonth() + 1).padStart(2, "0");
+    for(let month = 12; month >= 1; month--){
 
-    const label = d.toLocaleDateString("id-ID", {
-      month:"long",
-      year:"numeric"
-    });
+      if(year === now.getFullYear() && month > now.getMonth()+1){
+        continue;
+      }
 
-    options.push({value:month,label});
+      const value = year + "-" + String(month).padStart(2,"0");
+
+      const option = document.createElement("option");
+
+      option.value = value;
+      option.textContent = monthNames[month-1] + " " + year;
+
+      historyMonth.appendChild(option);
+
+    }
+
   }
 
-  home.innerHTML = options.map(item =>
-    `<option value="${item.value}">${item.label}</option>`
-  ).join("");
+  historyMonth.addEventListener("change",loadHistory);
 
-  history.innerHTML =
-    '<option value="">Semua Bulan</option>' +
-    options.map(item =>
-      `<option value="${item.value}">${item.label}</option>`
-    ).join("");
+  document.getElementById("historyType").addEventListener("change",loadHistory);
 
-  home.value = currentMonth;
-
-  home.addEventListener("change", () => {
-    currentMonth = home.value;
-    loadDashboard();
-  });
-
-  history.addEventListener("change", loadHistory);
-  document.getElementById("historyType")
-    .addEventListener("change", loadHistory);
 }
 
 
-/* =========================================================
-   6. KONEKSI AWAL
-========================================================= */
-
 async function initializeApp(){
 
-  document.getElementById("todayLabel").textContent =
-    new Date().toLocaleDateString("id-ID", {
+  document.getElementById("headerDate").textContent =
+    new Date().toLocaleDateString("id-ID",{
       weekday:"long",
       day:"numeric",
       month:"long",
@@ -1810,176 +1235,189 @@ async function initializeApp(){
 
   try{
 
-    const result = await apiGet("init", {
-      month:currentMonth
-    });
+    await apiGet("init",{month:currentMonth});
 
     document.getElementById("connectionStatus").textContent =
-      "Terhubung ✓";
-
-    if(result.summary){
-      renderDashboard(result.summary);
-    }
+      "Terhubung ke Google Sheets";
 
     await loadDashboard();
     await loadHistory();
 
   }catch(error){
 
-    document.getElementById("connectionStatus").textContent =
-      "Tidak terhubung";
-
     console.error(error);
 
-    document.getElementById("recentList").innerHTML =
-      `<div class="empty-state">
-        <div>⚠️</div>
-        ${escapeHTML(error.message)}
-      </div>`;
+    document.getElementById("connectionStatus").textContent =
+      "Koneksi gagal: " + error.message;
+
+    document.getElementById("recentTransactions").innerHTML =
+      '<div class="empty-state">Gagal mengambil data. Periksa URL dan deployment Google Apps Script.</div>';
+
   }
+
 }
 
 
 /* =========================================================
-   7. DASHBOARD
+   5. AMBIL DATA TRANSAKSI
+========================================================= */
+
+function extractTransactions(response){
+
+  if(Array.isArray(response)){
+    return response;
+  }
+
+  return response.transactions ||
+         response.transaksi ||
+         response.data ||
+         response.result ||
+         [];
+}
+
+
+function extractSummary(response){
+
+  return response.summary ||
+         response.data ||
+         response.result ||
+         response;
+}
+
+
+/* =========================================================
+   6. DASHBOARD
 ========================================================= */
 
 async function loadDashboard(){
 
   try{
 
-    const result = await apiGet("summary", {
+    const response = await apiGet("summary",{
       month:currentMonth
     });
 
-    renderDashboard(result);
+    const summary = extractSummary(response);
+
+    const income =
+      Number(summary.totalPemasukan ??
+      summary.totalIncome ??
+      summary.pemasukan ??
+      summary.income ?? 0);
+
+    const expense =
+      Number(summary.totalPengeluaran ??
+      summary.totalExpense ??
+      summary.pengeluaran ??
+      summary.expense ?? 0);
+
+    const balance =
+      Number(summary.saldo ?? summary.balance ?? income-expense);
+
+    document.getElementById("totalIncome").textContent =
+      formatRupiah(income);
+
+    document.getElementById("totalExpense").textContent =
+      formatRupiah(expense);
+
+    document.getElementById("balanceAmount").textContent =
+      formatRupiah(balance);
+
+    document.getElementById("balanceMonth").textContent =
+      "Ringkasan bulan " +
+      new Date(currentMonth + "-01").toLocaleDateString("id-ID",{
+        month:"long",
+        year:"numeric"
+      });
+
+    const listResponse = await apiGet("list",{
+      month:currentMonth,
+      type:"semua"
+    });
+
+    allTransactions = extractTransactions(listResponse);
+
+    renderRecentTransactions(allTransactions);
+    renderChart(income,expense);
 
   }catch(error){
 
-    console.error("Dashboard:", error);
+    console.error("Dashboard:",error);
 
-    document.getElementById("connectionStatus").textContent =
-      "Koneksi bermasalah";
+    document.getElementById("recentTransactions").innerHTML =
+      '<div class="empty-state">Gagal memuat transaksi.</div>';
+
   }
-}
 
-
-function renderDashboard(data){
-
-  const income = Number(data.totalPemasukan || 0);
-  const expense = Number(data.totalPengeluaran || 0);
-  const balance = Number(
-    data.saldoBulan !== undefined
-      ? data.saldoBulan
-      : income - expense
-  );
-
-  document.getElementById("balance").textContent =
-    formatRupiah(balance);
-
-  document.getElementById("balanceIncome").textContent =
-    formatRupiah(income);
-
-  document.getElementById("balanceExpense").textContent =
-    formatRupiah(expense);
-
-  document.getElementById("incomeTotal").textContent =
-    formatRupiah(income);
-
-  document.getElementById("expenseTotal").textContent =
-    formatRupiah(expense);
-
-  const transactions = data.transaksi ||
-    [...(data.pemasukan || []), ...(data.pengeluaran || [])];
-
-  allTransactions = transactions.map(item => ({
-    ...item,
-    type:normalizeType(item.type)
-  }));
-
-  renderRecentTransactions(allTransactions);
-  renderChart(income, expense);
 }
 
 
 /* =========================================================
-   8. TRANSAKSI TERBARU
+   7. TRANSAKSI TERBARU
 ========================================================= */
 
 function renderRecentTransactions(transactions){
 
-  const container = document.getElementById("recentList");
+  const container = document.getElementById("recentTransactions");
 
-  const sorted = [...transactions].sort((a,b) =>
-    String(b.tanggal || "").localeCompare(String(a.tanggal || ""))
-  );
+  if(!transactions || transactions.length === 0){
 
-  const recent = sorted.slice(0,6);
+    container.innerHTML =
+      '<div class="empty-state">Belum ada transaksi bulan ini.</div>';
 
-  if(!recent.length){
-    container.innerHTML = `
-      <div class="empty-state">
-        <div>📋</div>
-        Belum ada transaksi bulan ini.
-      </div>
-    `;
     return;
   }
 
-  container.innerHTML = recent.map(item => {
+  const sorted = [...transactions].sort((a,b) =>
+    String(b.tanggal || b.TANGGAL || "").localeCompare(
+      String(a.tanggal || a.TANGGAL || "")
+    )
+  );
 
-    const income = item.type === "pemasukan";
-    const title = income
-      ? (item.sumber || "Pemasukan")
-      : (item.kategori || "Pengeluaran");
+  container.innerHTML = sorted.slice(0,5).map(item => {
+
+    const type = String(item.jenis || item.type || item.JENIS || "").toLowerCase();
+
+    const income = type === "pemasukan" || type === "income";
+
+    const name = item.keterangan || item.KETERANGAN ||
+                 item.kategori || item.KATEGORI || "Transaksi";
+
+    const date = item.tanggal || item.TANGGAL || "";
+
+    const amount = item.nominal || item.NOMINAL || 0;
 
     return `
       <div class="transaction-item">
-
-        <div class="tx-left">
-
-          <div class="tx-icon ${income ? "" : "expense"}">
-            ${income ? "📥" : "📤"}
-          </div>
-
-          <div class="tx-description">
-            <strong>${escapeHTML(title)}</strong>
-            <span>
-              ${formatDate(item.tanggal)}
-              ${item.keterangan ? " • " + escapeHTML(item.keterangan) : ""}
-            </span>
-          </div>
-
+        <div class="transaction-info">
+          <div class="transaction-name">${escapeHTML(name)}</div>
+          <div class="transaction-detail">${formatDate(date)}</div>
         </div>
-
-        <div class="tx-amount ${income ? "income" : "expense"}">
-          ${income ? "+" : "-"}${formatRupiah(item.nominal)}
+        <div class="transaction-amount ${income ? "income-value" : "expense-value"}">
+          ${income ? "+" : "-"}${formatRupiah(amount)}
         </div>
-
       </div>
     `;
 
   }).join("");
+
 }
 
 
 /* =========================================================
-   9. GRAFIK RINGKASAN
+   8. GRAFIK SEDERHANA
 ========================================================= */
 
-function renderChart(income, expense){
-
-  const container = document.getElementById("donut");
+function renderChart(income,expense){
 
   const total = income + expense;
 
+  const container = document.getElementById("financeChart");
+
   if(total <= 0){
-    container.innerHTML = `
-      <div class="chart-circle">
-        <span>📊</span>
-      </div>
-      Belum ada data keuangan.
-    `;
+
+    container.textContent = "Belum ada data grafik.";
+
     return;
   }
 
@@ -1987,346 +1425,351 @@ function renderChart(income, expense){
   const expensePercent = 100 - incomePercent;
 
   container.innerHTML = `
-    <div style="
-      width:125px;
-      height:125px;
-      border-radius:50%;
-      background:conic-gradient(
-        #245b49 0% ${incomePercent}%,
-        #dc625f ${incomePercent}% 100%
-      );
-      display:grid;
-      place-items:center;
-      margin-bottom:14px;
-    ">
-      <div style="
-        width:90px;
-        height:90px;
-        border-radius:50%;
-        background:white;
-        display:grid;
-        place-items:center;
-        font-size:11px;
-        font-weight:800;
-        text-align:center;
-      ">
-        ${incomePercent}%<br>Pemasukan
+    <div style="width:100%">
+      <div style="height:15px;background:#edf1ed;border-radius:20px;overflow:hidden;display:flex">
+        <div style="width:${incomePercent}%;background:#24966b"></div>
+        <div style="width:${expensePercent}%;background:#df5757"></div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;gap:10px;margin-top:15px;font-size:12px">
+        <span style="color:#24966b">● Pemasukan ${incomePercent}%</span>
+        <span style="color:#df5757">● Pengeluaran ${expensePercent}%</span>
       </div>
     </div>
-
-    <div style="font-size:11px;color:#84918a">
-      Pemasukan ${incomePercent}% · Pengeluaran ${expensePercent}%
-    </div>
   `;
+
 }
 
 
 /* =========================================================
-   10. MODAL TRANSAKSI
+   9. BUKA FORM TRANSAKSI
 ========================================================= */
 
 function openTransaction(type){
 
-  type = normalizeType(type);
-
-  document.getElementById("transactionForm").reset();
-
   document.getElementById("txId").value = "";
   document.getElementById("txType").value = type;
-  document.getElementById("txDate").value = getLocalDate();
 
-  document.getElementById("modalTitle").textContent =
-    type === "pemasukan"
-      ? "Tambah Pemasukan"
-      : "Tambah Pengeluaran";
+  document.getElementById("txDate").value = getToday();
+  document.getElementById("txCategory").value = "";
+  document.getElementById("txSource").value = "";
+  document.getElementById("txDescription").value = "";
+  document.getElementById("txAmount").value = "";
 
-  document.getElementById("categoryGroup").style.display =
-    type === "pengeluaran" ? "block" : "none";
+  document.getElementById("txModalTitle").textContent =
+    type === "pemasukan" ? "Tambah Pemasukan" : "Tambah Pengeluaran";
 
-  document.getElementById("sourceGroup").style.display =
-    type === "pemasukan" ? "block" : "none";
-
-  document.getElementById("categoryLabel").textContent =
-    "Kategori Pengeluaran";
-
-  document.getElementById("saveTxBtn").textContent =
-    "Simpan Transaksi";
+  document.getElementById("saveTxBtn").textContent = "Simpan";
 
   document.getElementById("txModal").classList.add("show");
+
 }
 
 
 function closeTransaction(){
+
   document.getElementById("txModal").classList.remove("show");
+
 }
 
 
 /* =========================================================
-   11. EDIT TRANSAKSI
+   10. EDIT TRANSAKSI
 ========================================================= */
 
 function editTransaction(id){
 
-  const item = allTransactions.find(x =>
-    String(x.id) === String(id)
+  const item = allTransactions.find(row =>
+    String(row.id || row.ID) === String(id)
   );
 
   if(!item){
-    showMessage("Transaksi tidak ditemukan. Silakan refresh.");
+
+    showMessage("Data transaksi tidak ditemukan. Muat ulang riwayat.");
     return;
+
   }
 
-  const type = normalizeType(item.type);
+  const type = String(item.jenis || item.type || "").toLowerCase();
 
-  document.getElementById("txId").value = item.id;
-  document.getElementById("txType").value = type;
-  document.getElementById("txDate").value = item.tanggal || "";
-  document.getElementById("txCategory").value = item.kategori || "";
-  document.getElementById("txSource").value = item.sumber || "";
-  document.getElementById("txDescription").value = item.keterangan || "";
-  document.getElementById("txAmount").value = item.nominal || "";
+  document.getElementById("txId").value = item.id || item.ID;
 
-  document.getElementById("modalTitle").textContent =
-    "Edit " + (type === "pemasukan" ? "Pemasukan" : "Pengeluaran");
+  document.getElementById("txType").value =
+    type === "income" ? "pemasukan" :
+    type === "expense" ? "pengeluaran" : type;
 
-  document.getElementById("categoryGroup").style.display =
-    type === "pengeluaran" ? "block" : "none";
+  document.getElementById("txDate").value =
+    String(item.tanggal || item.TANGGAL || "").slice(0,10);
 
-  document.getElementById("sourceGroup").style.display =
-    type === "pemasukan" ? "block" : "none";
+  document.getElementById("txCategory").value =
+    item.kategori || item.KATEGORI || "";
 
-  document.getElementById("saveTxBtn").textContent =
-    "Simpan Perubahan";
+  document.getElementById("txSource").value =
+    item.sumber || item.SUMBER || "";
+
+  document.getElementById("txDescription").value =
+    item.keterangan || item.KETERANGAN || "";
+
+  document.getElementById("txAmount").value =
+    item.nominal || item.NOMINAL || "";
+
+  document.getElementById("txModalTitle").textContent =
+    "Edit Transaksi";
+
+  document.getElementById("saveTxBtn").textContent = "Update";
 
   document.getElementById("txModal").classList.add("show");
+
 }
 
 
 /* =========================================================
-   12. SIMPAN TRANSAKSI BARU ATAU EDIT
+   11. SIMPAN / UPDATE TRANSAKSI
 ========================================================= */
 
-async function saveTransaction(event){
-
-  event.preventDefault();
-
-  if(isSavingTransaction) return;
+async function saveTransaction(){
 
   const id = document.getElementById("txId").value;
+
   const type = document.getElementById("txType").value;
 
-  const data = {
-    action:id ? "update" : "add",
-    id:id || undefined,
-    type:type,
-    tanggal:document.getElementById("txDate").value,
-    kategori:document.getElementById("txCategory").value.trim(),
-    sumber:document.getElementById("txSource").value.trim(),
-    keterangan:document.getElementById("txDescription").value.trim(),
-    nominal:Number(document.getElementById("txAmount").value)
-  };
+  const date = document.getElementById("txDate").value;
 
-  if(!data.tanggal || data.nominal <= 0){
-    showMessage("Tanggal dan nominal wajib diisi.");
+  const category = document.getElementById("txCategory").value.trim();
+
+  const source = document.getElementById("txSource").value.trim();
+
+  const description = document.getElementById("txDescription").value.trim();
+
+  const amount = Number(document.getElementById("txAmount").value);
+
+  if(!date){
+    showMessage("Tanggal transaksi wajib diisi.");
     return;
   }
 
-  isSavingTransaction = true;
+  if(!category){
+    showMessage("Kategori wajib diisi.");
+    return;
+  }
+
+  if(!amount || amount <= 0){
+    showMessage("Nominal harus lebih dari nol.");
+    return;
+  }
 
   const button = document.getElementById("saveTxBtn");
+
   button.disabled = true;
   button.textContent = "Menyimpan...";
 
   try{
 
-    const result = await apiPost(data);
+    const payload = {
+      action:id ? "update" : "add",
+      id:id,
+      type:type,
+      jenis:type,
+      tanggal:date,
+      kategori:category,
+      sumber:source,
+      keterangan:description,
+      nominal:amount
+    };
+
+    const response = await apiPost(payload);
+
+    if(response.success === false){
+      throw new Error(response.message || "Gagal menyimpan transaksi.");
+    }
 
     closeTransaction();
 
-    showMessage(result.message || "Transaksi berhasil disimpan.");
+    showMessage(id ? "Transaksi berhasil diperbarui." : "Transaksi berhasil disimpan.");
 
     await refreshAllData();
 
   }catch(error){
 
+    console.error(error);
     showMessage("Gagal menyimpan: " + error.message);
 
   }finally{
 
-    isSavingTransaction = false;
     button.disabled = false;
-    button.textContent = id ? "Simpan Perubahan" : "Simpan Transaksi";
+    button.textContent = id ? "Update" : "Simpan";
+
   }
+
 }
 
 
 /* =========================================================
-   13. HAPUS TRANSAKSI
+   12. HAPUS TRANSAKSI
 ========================================================= */
 
 async function deleteTransaction(id){
 
-  const item = allTransactions.find(x =>
-    String(x.id) === String(id)
-  );
-
-  if(!item){
-    showMessage("Transaksi tidak ditemukan.");
+  if(!confirm("Hapus transaksi ini? Data akan dipindahkan ke arsip.")){
     return;
   }
 
-  const ok = confirm(
-    "Hapus transaksi ini?\n\n" +
-    "Data akan dipindahkan ke arsip dan masih bisa dipulihkan."
-  );
-
-  if(!ok) return;
-
   try{
 
-    const result = await apiPost({
+    const response = await apiPost({
       action:"delete",
-      id:id,
-      type:normalizeType(item.type)
+      id:id
     });
 
-    showMessage(result.message || "Transaksi berhasil diarsipkan.");
+    if(response.success === false){
+      throw new Error(response.message || "Gagal menghapus transaksi.");
+    }
+
+    showMessage("Transaksi berhasil diarsipkan.");
 
     await refreshAllData();
 
   }catch(error){
 
     showMessage("Gagal menghapus: " + error.message);
+
   }
+
 }
 
 
 /* =========================================================
-   14. RIWAYAT TRANSAKSI
+   13. RIWAYAT TRANSAKSI
 ========================================================= */
 
 async function loadHistory(){
 
   const month = document.getElementById("historyMonth").value;
+
   const type = document.getElementById("historyType").value;
 
-  const tbody = document.getElementById("historyTable");
+  currentHistoryType = type;
 
-  tbody.innerHTML = `
-    <tr>
-      <td colspan="6">
-        <div class="empty-state">Memuat transaksi...</div>
-      </td>
-    </tr>
-  `;
+  const table = document.getElementById("historyTable");
+
+  table.innerHTML =
+    '<tr><td colspan="5" class="empty-state">Memuat data...</td></tr>';
 
   try{
 
-    const params = {type};
+    const response = await apiGet("list",{
+      month:month,
+      type:type
+    });
 
-    if(month) params.month = month;
+    const transactions = extractTransactions(response);
 
-    const result = await apiGet("list", params);
-
-    let transactions = result.transactions || result.data || [];
-
-    transactions = transactions.map(item => ({
-      ...item,
-      type:normalizeType(item.type)
-    }));
-
-    if(type === "semua"){
-      allTransactions = transactions;
-    }
+    allTransactions = transactions;
 
     renderHistory(transactions);
 
   }catch(error){
 
-    tbody.innerHTML = `
-      <tr>
-        <td colspan="6">
-          <div class="empty-state">
-            ${escapeHTML(error.message)}
-          </div>
-        </td>
-      </tr>
-    `;
+    console.error(error);
+
+    table.innerHTML =
+      '<tr><td colspan="5" class="empty-state">Gagal memuat riwayat.</td></tr>';
+
   }
+
 }
 
 
 function renderHistory(transactions){
 
-  const tbody = document.getElementById("historyTable");
+  const table = document.getElementById("historyTable");
 
-  if(!transactions.length){
+  if(!transactions || transactions.length === 0){
 
-    tbody.innerHTML = `
-      <tr>
-        <td colspan="6">
-          <div class="empty-state">
-            <div>📭</div>
-            Belum ada transaksi.
-          </div>
-        </td>
-      </tr>
-    `;
+    table.innerHTML =
+      '<tr><td colspan="5" class="empty-state">Belum ada transaksi.</td></tr>';
 
     return;
   }
 
-  tbody.innerHTML = transactions.map(item => {
+  table.innerHTML = transactions.map(item => {
 
-    const income = item.type === "pemasukan";
-    const label = income ? "Pemasukan" : "Pengeluaran";
-    const category = income
-      ? (item.sumber || "-")
-      : (item.kategori || "-");
+    const id = item.id || item.ID;
+
+    const type = String(item.jenis || item.type || "").toLowerCase();
+
+    const income = type === "pemasukan" || type === "income";
+
+    const name = item.keterangan || item.KETERANGAN ||
+                 item.kategori || item.KATEGORI || "-";
+
+    const date = item.tanggal || item.TANGGAL || "";
+
+    const amount = item.nominal || item.NOMINAL || 0;
 
     return `
       <tr>
-
-        <td>${formatDate(item.tanggal)}</td>
-
+        <td>${formatDate(date)}</td>
         <td>
-          <span class="type-badge ${income ? "income" : "expense"}">
-            ${label}
-          </span>
+          <strong>${escapeHTML(name)}</strong>
+          <br>
+          <small>${escapeHTML(item.kategori || item.KATEGORI || "")}</small>
         </td>
-
-        <td>${escapeHTML(category)}</td>
-
-        <td>${escapeHTML(item.keterangan || "-")}</td>
-
-        <td style="font-weight:800">
-          ${formatRupiah(item.nominal)}
+        <td>${income ? "Pemasukan" : "Pengeluaran"}</td>
+        <td style="font-weight:bold;white-space:nowrap;color:${income ? "#24966b" : "#df5757"}">
+          ${formatRupiah(amount)}
         </td>
-
         <td>
-          <div class="table-actions">
-
-            <button onclick="editTransaction('${escapeHTML(item.id)}')">
-              Edit
-            </button>
-
-            <button class="delete"
-              onclick="deleteTransaction('${escapeHTML(item.id)}')">
-              Hapus
-            </button>
-
-          </div>
+          <button class="secondary-button" onclick="editTransaction('${escapeHTML(id)}')">Edit</button>
+          <button class="danger-button" onclick="deleteTransaction('${escapeHTML(id)}')">Hapus</button>
         </td>
-
       </tr>
     `;
 
   }).join("");
+
 }
 
 
 /* =========================================================
-   15. ARSIP TRANSAKSI
+   14. REFRESH SEMUA DATA
+========================================================= */
+
+async function refreshAllData(){
+
+  await loadDashboard();
+  await loadHistory();
+
+}
+
+
+/* =========================================================
+   15. CEK KONEKSI
+========================================================= */
+
+async function checkConnection(){
+
+  const status = document.getElementById("connectionStatus");
+
+  status.textContent = "Memeriksa koneksi...";
+
+  try{
+
+    await apiGet("init",{month:currentMonth});
+
+    status.textContent = "Terhubung ke Google Sheets";
+
+  }catch(error){
+
+    status.textContent = "Koneksi gagal: " + error.message;
+
+  }
+
+}
+
+
+/* =========================================================
+   16. ARSIP TRANSAKSI
 ========================================================= */
 
 async function showArchive(){
@@ -2335,87 +1778,80 @@ async function showArchive(){
 
   const container = document.getElementById("archiveList");
 
-  container.innerHTML = `
-    <div class="empty-state">Memuat arsip...</div>
-  `;
+  container.innerHTML =
+    '<div class="empty-state">Memuat arsip...</div>';
 
   try{
 
-    const result = await apiGet("archive");
+    const response = await apiGet("archive");
 
-    archiveTransactions = result.transactions || [];
+    const items = extractTransactions(response);
 
-    renderArchive();
+    if(items.length === 0){
+
+      container.innerHTML =
+        '<div class="empty-state">Belum ada transaksi yang diarsipkan.</div>';
+
+      return;
+    }
+
+    container.innerHTML = items.map(item => {
+
+      const id = item.id || item.ID;
+
+      const name = item.keterangan || item.KETERANGAN ||
+                   item.kategori || item.KATEGORI || "Transaksi";
+
+      const amount = item.nominal || item.NOMINAL || 0;
+
+      const date = item.tanggal || item.TANGGAL || "";
+
+      return `
+        <div class="transaction-item">
+          <div class="transaction-info">
+            <div class="transaction-name">${escapeHTML(name)}</div>
+            <div class="transaction-detail">
+              ${formatDate(date)} · ${formatRupiah(amount)}
+            </div>
+          </div>
+          <button class="secondary-button"
+            onclick="restoreArchivedTransaction('${escapeHTML(id)}')">
+            Pulihkan
+          </button>
+        </div>
+      `;
+
+    }).join("");
 
   }catch(error){
 
-    container.innerHTML = `
-      <div class="empty-state">
-        ${escapeHTML(error.message)}
-      </div>
-    `;
-  }
-}
+    container.innerHTML =
+      '<div class="empty-state">Gagal mengambil arsip: ' +
+      escapeHTML(error.message) + '</div>';
 
-
-function renderArchive(){
-
-  const container = document.getElementById("archiveList");
-
-  if(!archiveTransactions.length){
-
-    container.innerHTML = `
-      <div class="empty-state">
-        <div>🗄️</div>
-        Belum ada transaksi yang diarsipkan.
-      </div>
-    `;
-
-    return;
   }
 
-  container.innerHTML = archiveTransactions.map(item => `
-
-    <div class="transaction-item">
-
-      <div class="tx-left">
-
-        <div class="tx-icon expense">🗄️</div>
-
-        <div class="tx-description">
-          <strong>${escapeHTML(item.kategori || item.sumber || "Transaksi")}</strong>
-          <span>
-            ${formatDate(item.tanggal)}
-            • ${escapeHTML(item.type)}
-            • ${formatRupiah(item.nominal)}
-          </span>
-        </div>
-
-      </div>
-
-      <button class="secondary-btn"
-        onclick="restoreArchivedTransaction('${escapeHTML(item.id)}')">
-        Pulihkan
-      </button>
-
-    </div>
-
-  `).join("");
 }
 
 
 async function restoreArchivedTransaction(id){
 
-  if(!confirm("Pulihkan transaksi ini?")) return;
+  if(!confirm("Pulihkan transaksi ini?")){
+    return;
+  }
 
   try{
 
-    const result = await apiPost({
+    const response = await apiPost({
       action:"restore",
       id:id
     });
 
-    showMessage(result.message || "Transaksi dipulihkan.");
+    if(response.success === false){
+      throw new Error(response.message || "Gagal memulihkan transaksi.");
+    }
+
+    showMessage("Transaksi berhasil dipulihkan.");
 
     await showArchive();
     await refreshAllData();
@@ -2423,90 +1859,61 @@ async function restoreArchivedTransaction(id){
   }catch(error){
 
     showMessage("Gagal memulihkan: " + error.message);
+
   }
+
 }
 
 
 function closeArchive(){
+
   document.getElementById("archiveModal").classList.remove("show");
+
 }
 
 
 /* =========================================================
-   16. SINKRONISASI SEMUA DATA
-========================================================= */
-
-async function refreshAllData(){
-
-  const status = document.getElementById("connectionStatus");
-
-  status.textContent = "Menyinkronkan...";
-
-  try{
-
-    await loadDashboard();
-    await loadHistory();
-
-    status.textContent = "Tersinkron ✓";
-
-  }catch(error){
-
-    status.textContent = "Gagal sinkron";
-    showMessage(error.message);
-  }
-}
-
-
-/* =========================================================
-   17. MODE GELAP
+   17. DARK MODE
 ========================================================= */
 
 function toggleDarkMode(){
 
-  const enabled =
-    document.body.classList.toggle("dark-mode");
+  document.body.classList.toggle("dark-mode");
 
-  document.getElementById("darkModeBtn").textContent =
-    enabled ? "Matikan" : "Aktifkan";
+  const enabled = document.body.classList.contains("dark-mode");
 
-  try{
-    localStorage.setItem("familyFinanceDark", enabled ? "1" : "0");
-  }catch(e){}
+  localStorage.setItem("familyFinanceDarkMode",enabled ? "1" : "0");
+
 }
 
 
-function initializeDarkMode(){
+function loadDarkMode(){
 
-  try{
+  if(localStorage.getItem("familyFinanceDarkMode") === "1"){
+    document.body.classList.add("dark-mode");
+  }
 
-    const enabled = localStorage.getItem("familyFinanceDark");
-
-    if(enabled === "1"){
-      document.body.classList.add("dark-mode");
-      document.getElementById("darkModeBtn").textContent = "Matikan";
-    }
-
-  }catch(e){}
 }
 
 
 /* =========================================================
-   18. JALANKAN APLIKASI
+   18. EVENT APLIKASI
 ========================================================= */
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded",function(){
 
-  initializeDarkMode();
+  loadDarkMode();
 
   initializeApp();
 
 });
 
-</script>
 
+/* =========================================================
+   FAMILY FINANCE - TAHAP 3
+   GEMINI AI
+========================================================= */
 
- 
-<script>
 
 /* =========================================================
    1. PILIH MODE AI
@@ -2528,20 +1935,21 @@ function selectAIMode(mode){
     selected.classList.add("active");
   }
 
-  document.getElementById("aiResepForm").style.display =
-    mode === "resep" ? "block" : "none";
+  document.getElementById("aiResepForm").classList.toggle(
+    "active",mode === "resep"
+  );
 
-  document.getElementById("aiMingguanForm").style.display =
-    mode === "mingguan" ? "block" : "none";
+  document.getElementById("aiMingguanForm").classList.toggle(
+    "active",mode === "mingguan"
+  );
 
-  document.getElementById("aiBelanjaForm").style.display =
-    mode === "belanja" ? "block" : "none";
+  document.getElementById("aiBelanjaForm").classList.toggle(
+    "active",mode === "belanja"
+  );
 
   document.getElementById("aiResult").classList.remove("show");
 
   document.getElementById("aiStatus").textContent = "";
-
-  const button = document.getElementById("btnRunAI");
 
   const labels = {
     resep:"🍲 Buatkan Resep",
@@ -2549,7 +1957,9 @@ function selectAIMode(mode){
     belanja:"🛒 Buat Daftar Belanja"
   };
 
-  button.textContent = labels[mode] || "✨ Buatkan untuk Saya";
+  document.getElementById("btnRunAI").textContent =
+    labels[mode] || "Buatkan";
+
 }
 
 
@@ -2557,40 +1967,43 @@ function selectAIMode(mode){
    2. STATUS AI
 ========================================================= */
 
-function setAIStatus(message, type = ""){
+function setAIStatus(message,type = ""){
 
   const status = document.getElementById("aiStatus");
 
   status.textContent = message;
+
   status.className = "ai-status";
 
   if(type){
     status.classList.add(type);
   }
+
 }
 
 
 /* =========================================================
-   3. MENAMPILKAN HASIL AI
+   3. TAMPILKAN HASIL AI
 ========================================================= */
 
-function showAIResult(text){
+function showAIResult(result){
 
-  const result = document.getElementById("aiResult");
+  const container = document.getElementById("aiResult");
 
-  result.textContent = text || "Tidak ada hasil dari AI.";
+  container.textContent = result || "Tidak ada hasil.";
 
-  result.classList.add("show");
+  container.classList.add("show");
 
-  result.scrollIntoView({
+  container.scrollIntoView({
     behavior:"smooth",
     block:"start"
   });
+
 }
 
 
 /* =========================================================
-   4. JALANKAN AI
+   4. PROSES AI
 ========================================================= */
 
 let isRunningAI = false;
@@ -2601,46 +2014,49 @@ async function runAI(){
 
   const button = document.getElementById("btnRunAI");
 
-  let action = "";
   let payload = {};
 
-  /* -----------------------------------------
-     MODE RESEP
-  ----------------------------------------- */
+  /* -------------------------
+     RESEP
+  ------------------------- */
 
   if(currentAIMode === "resep"){
 
     const bahan = document.getElementById("aiBahan").value.trim();
+
     const preferensi = document.getElementById("aiPreferensi").value.trim();
+
     const anggota = document.getElementById("aiAnggota").value;
+
     const pantangan = document.getElementById("aiPantangan").value.trim();
 
     if(!bahan){
-      setAIStatus("Masukkan bahan yang tersedia terlebih dahulu.","error");
+      setAIStatus("Masukkan bahan makanan terlebih dahulu.","error");
       return;
     }
 
-    action = "ai_resep";
-
     payload = {
-      action:action,
+      action:"ai_resep",
       bahan:bahan,
       preferensi:preferensi,
       anggota:anggota,
       pantangan:pantangan
     };
+
   }
 
-
-  /* -----------------------------------------
-     MODE MENU MINGGUAN
-  ----------------------------------------- */
+  /* -------------------------
+     MENU MINGGUAN
+  ------------------------- */
 
   else if(currentAIMode === "mingguan"){
 
     const bahan = document.getElementById("aiBahanMingguan").value.trim();
+
     const anggota = document.getElementById("aiAnggotaMingguan").value;
+
     const anggaran = document.getElementById("aiAnggaranMingguan").value;
+
     const pantangan = document.getElementById("aiPantanganMingguan").value.trim();
 
     if(!anggota || Number(anggota) < 1){
@@ -2648,51 +2064,50 @@ async function runAI(){
       return;
     }
 
-    action = "ai_menu_mingguan";
-
     payload = {
-      action:action,
+      action:"ai_menu_mingguan",
       bahan:bahan,
       anggota:anggota,
       anggaran:anggaran,
       pantangan:pantangan
     };
+
   }
 
-
-  /* -----------------------------------------
-     MODE DAFTAR BELANJA
-  ----------------------------------------- */
+  /* -------------------------
+     DAFTAR BELANJA
+  ------------------------- */
 
   else if(currentAIMode === "belanja"){
 
     const menu = document.getElementById("aiMenu").value.trim();
+
     const anggota = document.getElementById("aiAnggotaBelanja").value;
+
     const anggaran = document.getElementById("aiAnggaran").value;
 
     if(!menu){
-      setAIStatus("Masukkan menu yang ingin dibuatkan daftar belanjanya.","error");
+      setAIStatus("Masukkan menu makanan terlebih dahulu.","error");
       return;
     }
 
-    action = "ai_daftar_belanja";
-
     payload = {
-      action:action,
+      action:"ai_daftar_belanja",
       menu:menu,
       anggota:anggota,
       anggaran:anggaran
     };
+
   }
 
-
-  /* -----------------------------------------
+  /* -------------------------
      KIRIM KE GOOGLE APPS SCRIPT
-  ----------------------------------------- */
+  ------------------------- */
 
   isRunningAI = true;
 
   button.disabled = true;
+
   button.textContent = "⏳ Sedang memproses...";
 
   setAIStatus("Menghubungi Gemini AI. Mohon tunggu...");
@@ -2703,27 +2118,32 @@ async function runAI(){
 
     const response = await apiPost(payload);
 
-    const output = response.result ||
+    if(response.success === false){
+      throw new Error(response.message || "Gemini gagal memproses.");
+    }
+
+    const result =
+      response.result ||
       response.text ||
       response.message ||
       "";
 
-    if(!output){
-      throw new Error("AI tidak memberikan hasil.");
+    if(!result){
+      throw new Error("Gemini tidak memberikan hasil.");
     }
 
-    showAIResult(output);
+    showAIResult(result);
 
     setAIStatus("✓ Berhasil dibuat oleh Gemini AI.","success");
 
-    // Jika menu mingguan berhasil, isi menu ke form daftar belanja.
+    // Simpan hasil menu mingguan ke kolom daftar belanja.
     if(currentAIMode === "mingguan"){
-      document.getElementById("aiMenu").value = output;
+      document.getElementById("aiMenu").value = result;
     }
 
   }catch(error){
 
-    console.error("AI Error:",error);
+    console.error("Gemini Error:",error);
 
     setAIStatus(
       "Gagal memproses AI: " + error.message,
@@ -2743,7 +2163,9 @@ async function runAI(){
     };
 
     button.textContent = labels[currentAIMode];
+
   }
+
 }
 
 
@@ -2768,15 +2190,21 @@ async function testAI(){
       action:"ai_test"
     });
 
+    if(response.success === false){
+      throw new Error(response.message || "Tes AI gagal.");
+    }
+
     showMessage(
       "Koneksi Gemini berhasil!\n\n" +
-      (response.message || response.result || "AI aktif.")
+      (response.message || response.result || "Gemini aktif.")
     );
 
   }catch(error){
 
+    console.error(error);
+
     showMessage(
-      "Tes Gemini gagal:\n" + error.message
+      "Koneksi Gemini gagal:\n" + error.message
     );
 
   }finally{
@@ -2785,12 +2213,14 @@ async function testAI(){
       button.disabled = false;
       button.textContent = "Tes AI";
     }
+
   }
+
 }
 
 
 /* =========================================================
-   6. TUTUP MODAL JIKA KLIK DI LUAR
+   6. MODAL
 ========================================================= */
 
 document.getElementById("txModal").addEventListener("click",function(event){
@@ -2811,34 +2241,81 @@ document.getElementById("archiveModal").addEventListener("click",function(event)
 
 
 /* =========================================================
-   7. SINKRONISASI OTOMATIS
+   7. TAMBAHAN DARK MODE
 ========================================================= */
 
-// Memperbarui dashboard ketika pengguna kembali membuka tab.
-document.addEventListener("visibilitychange",function(){
+const darkModeStyle = document.createElement("style");
 
-  if(!document.hidden){
-    refreshAllData();
-  }
+darkModeStyle.textContent = `
+body.dark-mode{
+  background:#101a16;
+  color:#edf5ef;
+}
 
-});
+body.dark-mode .card,
+body.dark-mode .summary-card,
+body.dark-mode .action-button,
+body.dark-mode .modal-content,
+body.dark-mode .ai-mode,
+body.dark-mode .ai-result,
+body.dark-mode .bottom-nav{
+  background:#1b2a23;
+  color:#edf5ef;
+  border-color:#34483c;
+}
+
+body.dark-mode .form-control{
+  background:#17241d;
+  color:#edf5ef;
+  border-color:#34483c;
+}
+
+body.dark-mode th{
+  background:#24372c;
+  color:#d7e4da;
+}
+
+body.dark-mode td,
+body.dark-mode .transaction-item,
+body.dark-mode .setting-item{
+  border-color:#34483c;
+}
+
+body.dark-mode .nav-item{
+  color:#a9b8ad;
+}
+
+body.dark-mode .nav-item.active{
+  color:#7ed6a8;
+}
+
+body.dark-mode .ai-mode.active{
+  background:#294535;
+  border-color:#7ed6a8;
+}
+
+body.dark-mode .secondary-button{
+  background:#294535;
+  color:#d9f4e3;
+}
+`;
+
+document.head.appendChild(darkModeStyle);
 
 
 /* =========================================================
-   8. PERBAIKAN TOMBOL REFRESH
+   8. AKTIFKAN DARK MODE
 ========================================================= */
 
-window.addEventListener("online",function(){
+const oldDarkMode = document.getElementById("darkModeToggle");
 
-  refreshAllData();
+if(oldDarkMode){
+  oldDarkMode.addEventListener("change",toggleDarkMode);
+}
 
-});
+
 
 </script>
-
-</body>
-</html>
-
 
 </body>
 </html>
