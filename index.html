@@ -1566,7 +1566,7 @@ textarea.form-control{
    1. KONFIGURASI KONEKSI GOOGLE APPS SCRIPT
 ========================================================= */
 
-const API_URL = "MASUKKAN_URL_WEB_APP_GOOGLE_APPS_SCRIPT";
+const API_URL = "https://script.google.com/macros/s/AKfycbz9vEcuwRIAn5S_CZroMe1E0ZRRc4OpYeEls6GdbINAjtLIpMSGUAOOTQVFcn0AGpDx/exec";
 
 let currentMonth = getLocalMonth();
 let allTransactions = [];
@@ -1639,7 +1639,7 @@ function showMessage(message){
 ========================================================= */
 
 async function apiGet(action, params = {}){
-  if(!API_URL || API_URL.includes("MASUKKAN_URL")){
+  if(!API_URL || API_URL.includes("https://script.google.com/macros/s/AKfycbz9vEcuwRIAn5S_CZroMe1E0ZRRc4OpYeEls6GdbINAjtLIpMSGUAOOTQVFcn0AGpDx/exec")){
     throw new Error("URL Google Apps Script belum diisi.");
   }
 
@@ -1672,7 +1672,7 @@ async function apiGet(action, params = {}){
 
 
 async function apiPost(data){
-  if(!API_URL || API_URL.includes("MASUKKAN_URL")){
+  if(!API_URL || API_URL.includes("https://script.google.com/macros/s/AKfycbz9vEcuwRIAn5S_CZroMe1E0ZRRc4OpYeEls6GdbINAjtLIpMSGUAOOTQVFcn0AGpDx/exec")){
     throw new Error("URL Google Apps Script belum diisi.");
   }
 
